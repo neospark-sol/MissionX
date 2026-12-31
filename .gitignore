@@ -1,0 +1,25 @@
+build/
+dist/
+.DS_Store
+
+# Distribution, generated builds and machine-specific settings
+*.dmg
+*.zip
+*.local
+*.local.*
+*.private.*
+.env
+.env.*
+.dev.vars*
+*.key
+*.pem
+*.p8
+*.p12
+node_modules/
+.wrangler/
+wrangler.json*
+wrangler.toml
+*-test-results.md
+secrets*.json
+client_secret*.json
+credentials*.json

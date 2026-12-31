@@ -1,0 +1,15 @@
+// Sample Worker settings. Copy this file to wrangler.jsonc OUTSIDE your checkout,
+// then replace every value that starts with "your". See docs/deploy.md.
+{
+  "name": "your-worker-name",
+  // Path to this repository's Worker entry file, relative to your copy of this file.
+  "main": "your/path/to/MissionX/Remote/src/index.mjs",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern": "your-host.example.com", "custom_domain": true}],
+  "kv_namespaces": [{"binding": "OAUTH_KV", "id": "your-kv-namespace-id"}],
+  "vpc_services": [{"binding": "MAC", "service_id": "your-vpc-service-id", "remote": true}],
+  "observability": {"enabled": false}
+}

@@ -1,0 +1,30 @@
+import Foundation
+
+// Fictional inputs only. These tests parse requests and never control apps.
+func syntheticRoutes(_ check: (String, Bool) -> Void) {
+    check("Routes empty input to an empty search", AssistantRoute.parse(" \n\t ") == .search(""))
+    check("Recognises a mixed-case app shelf request", AssistantRoute.parse("  OpEn ApPs!  ") == .apps)
+    check("Recognises a workspace library request", AssistantRoute.parse("MY WORKSPACES?") == .workspaces)
+    check("Preserves a multiword workspace name", AssistantRoute.parse("restore workspace Copper Finch") == .resume("Copper Finch"))
+    check("Routes conversational workspace restoration", AssistantRoute.parse("get me back to Lunar Garden") == .resume("Lunar Garden"))
+    check("Does not restore a workspace without a name", AssistantRoute.parse("resume") == .search("resume"))
+    check("Keeps an embedded minimise command inside search", AssistantRoute.parse("search for minimise all PaperKite windows") == .search("minimise all PaperKite windows"))
+    check("Keeps an embedded close command inside look-for search", AssistantRoute.parse("look for close PaperKite") == .search("close PaperKite"))
+    check("Routes a fictional filename as a search", AssistantRoute.parse("Lunar-Garden-notes.pdf") == .search("Lunar-Garden-notes.pdf"))
+    check("Routes a negated request as a search", AssistantRoute.parse("never minimise PaperKite") == .search("never minimise PaperKite"))
+    check("Rejects a restart instruction in the command parser", WindowCommand.parse("restart PaperKite") == nil)
+    check("Rejects an empty close target", WindowCommand.parse("close") == nil)
+    check("Rejects a lone polite prefix", WindowCommand.parse("please") == nil)
+    check("Rejects an implicit global minimise request", WindowCommand.parse("minimise all windows") == nil)
+    check("Rejects a shell-style verb", WindowCommand.parse("kill PaperKite") == nil)
+    check("Switch-to selects the named fictional app", WindowCommand.parse("switch to PaperKite") == .show("paperkite"))
+    check("Show windows in resolves a multiword app", WindowCommand.parse("show windows in Lunar Garden") == .show("lunar garden"))
+    check("A polite single-window close preserves single scope", WindowCommand.parse("close the PaperKite window please") == .close("paperkite", all: false))
+    check("US spelling minimises a named app group", WindowCommand.parse("minimize all PaperKite windows") == .size("paperkite", all: true, minimize: true))
+    check("UK spelling maximises a named app group", WindowCommand.parse("maximise all Lunar Garden windows") == .size("lunar garden", all: true, minimize: false))
+    check("Text Edit alias resolves by verified bundle", WindowCommand.show("text edit").matches(name: "TextEdit", bundleID: "com.apple.TextEdit"))
+    check("VS Code alias rejects an unrelated display name", !WindowCommand.show("vs code").matches(name: "VS Code", bundleID: "org.example.PaperKite"))
+    check("Excel alias rejects a missing bundle identifier", !WindowCommand.close("excel", all: true).matches(name: "Excel", bundleID: nil))
+    check("Unknown app matching requires the complete name", !WindowCommand.show("paper").matches(name: "PaperKite", bundleID: "org.example.PaperKite"))
+    check("Unknown app matching ignores letter case", WindowCommand.show("paperkite").matches(name: "PaperKite", bundleID: "org.example.PaperKite"))
+}

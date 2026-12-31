@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>MissionX</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.missionx.MissionX</string>
+	<key>CFBundleName</key>
+	<string>MissionX</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.21.0</string>
+	<key>CFBundleVersion</key>
+	<string>27</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>MissionX lists files here when a chat you connected asks to find one.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>MissionX lists files here when a chat you connected asks to find one.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>MissionX lists files here when a chat you connected asks to find one.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Use the microphone only when you choose voice input to search, resume a set or control windows.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Preview selected windows and recognise controls for requested screen tasks. Images stay in memory on this Mac.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Recognise English commands on this Mac, such as “Show Chrome”. Closing by voice requires confirmation.</string>
+</dict>
+</plist>
