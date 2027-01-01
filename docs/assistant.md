@@ -1,5 +1,9 @@
 # The floating assistant
 
+The pictures show sample content.
+
+![The floating assistant with “Find budget” typed and a matching spreadsheet below it](images/assistant.png)
+
 Press **Control-Option-Space** or **Control-Option-V** and speak. Both shortcuts start the microphone immediately. Pause for 1.5 seconds after your request. A clear request can proceed without another click. Press Escape to cancel, or choose **Type to MissionX** in the menu bar to use the keyboard.
 
 | Try saying or typing | What happens |

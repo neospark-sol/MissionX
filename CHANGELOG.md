@@ -2,6 +2,13 @@
 
 Newest first. Dates are when the version was written. Before 0.9.0 there is no recorded history here.
 
+## 0.21.1 (January 2027)
+
+- A signed and notarised download, with a script that makes it.
+- A step by step guide to remote access: Cloudflare, Google sign-in, prices, and connecting Claude and ChatGPT.
+- A setup script that makes the private key and writes the server settings.
+- Pictures with sample content in the guides.
+
 ## 0.21.0 (December 2026)
 
 - App Control: a chat you unlock can look at, click and type in one app you allow, with a banner, **Stop**, **Press once** for risky steps, a refused list and a seven day record.

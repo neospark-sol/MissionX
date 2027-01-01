@@ -3,21 +3,38 @@
 ## What you need
 
 - A Mac running macOS 14 or later.
-- Xcode, to build. MissionX was last built and tested with Xcode 27.3 on macOS 27.3. Older versions have not been checked.
 - Optional: Apple Intelligence, a local model server, or a cloud model. See [Choose a model](models.md). Clear requests are handled by plain rules with no model at all.
 
 Moving windows between desktops works on macOS 26 and 27.
 
-## Build and open
+## Download and open
+
+1. Download the `.dmg` file from the [latest release](https://github.com/neospark-sol/MissionX/releases/latest) and open it.
+2. Drag **MissionX** to **Applications**, then eject the disk image.
+3. Open MissionX from your Applications folder. macOS asks once whether to open an app from the internet. Choose **Open**.
+4. The MissionX window opens. Choose **Open Accessibility Settings**, then switch **MissionX** on in the list. The window changes to “Accessibility access granted.”
+5. Look for the MissionX icon in the menu bar. There is no Dock icon.
+
+![The MissionX window waiting for Accessibility access, with the Open Accessibility Settings button](images/welcome-accessibility.png)
+
+The download is signed with an Apple Developer ID and notarised, which means Apple has scanned it for known harmful software. It is built for Apple silicon and Intel, and tested on Apple silicon only. Its bundle ID is `au.com.neospark.MissionX`.
+
+MissionX does not update itself. To update, quit it, download the new version and replace the app in Applications. Your settings and permissions stay. Run one copy at a time.
+
+## Build it yourself
+
+You need Xcode. MissionX was last built and tested with Xcode 27.3 on macOS 27.3. Older versions have not been checked.
 
 ```bash
+git clone https://github.com/neospark-sol/MissionX.git
+cd MissionX
 ./build.sh
 open build/MissionX.app
 ```
 
 The build writes only to `build/`. It does not install anything. To keep the app, move `build/MissionX.app` to your Applications folder, and run one copy at a time. MissionX lives in the menu bar and has no Dock icon.
 
-## Keep your permissions across rebuilds
+### Keep your permissions across rebuilds
 
 By default the app is signed ad hoc with the bundle ID `org.missionx.MissionX`. macOS ties permissions to the signature, so a rebuild can ask for them again. To avoid that, choose your own bundle ID and sign with your own identity:
 
@@ -37,6 +54,12 @@ Keep the bundle ID the same from build to build. Your sets, places and settings 
 | Desktop, Documents and Downloads folders | Listing files when a chat you connected asks to find one | Only for that |
 
 Grant each in **System Settings → Privacy & Security**. MissionX asks for Accessibility, voice and folder access when it first needs them. For Screen Recording, choose **Enable previews** in the palette, or grant it in System Settings; a chat cannot prompt for it. Window pictures for a chat also need macOS 14.2 or later.
+
+Click the MissionX icon in the menu bar for everything else:
+
+<img src="images/menu.png" alt="The MissionX menu, from Speak to MissionX at the top to Quit MissionX at the bottom" width="344">
+
+Your menu is shorter until you [set up remote access](deploy.md): the lines for Away Mode, Remote Control and chats appear after that.
 
 ## First things to try
 

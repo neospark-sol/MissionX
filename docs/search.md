@@ -2,6 +2,10 @@
 
 ## Universal search
 
+![Find Work showing three files that match the word budget](images/find-work.png)
+
+The picture shows sample content.
+
 Start typing in the assistant for quick matches. Return opens **Find Work** for a full search. Switch between **All**, **Windows**, **Files** and **Tabs**. All also includes named sets. Try at least two characters for files and tabs.
 
 - Spotlight looks for filenames first, then indexed contents when enabled. Choose This Mac, Downloads, Documents or Desktop. Naming a folder such as Downloads in the phrase can narrow This Mac. The list shows up to 12 local results. Unindexed items, some protected folders and some cloud-only files may be absent. Choose **Show in Finder** or **Open** for supported documents. File results have no close or delete action.

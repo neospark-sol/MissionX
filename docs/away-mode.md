@@ -1,5 +1,9 @@
 # Away Mode
 
+The picture shows sample content.
+
+<img src="images/away-phone.png" alt="The Away Mode phone page: Mac health, a box for a request, and two requests waiting" width="320">
+
 Choose **Away Mode** in the menu bar, or say “Open Away Mode” in the local assistant. This is optional and off by default for new installations. A configured remote bridge and an awake, signed-in Mac are required. You can switch health sharing and the request inbox on or off independently.
 
 - **Automatic Office saves** are off by default. In the Away Mode panel, enable **Save new Office files from connected chats automatically** to let authorised clients create new files in the private local folder `~/MissionX Inbox`. This applies while unlocked and, with Away Mode enabled, while locked. No save dialog or Office window opens. Leave this off if you prefer to review each draft. A chat client may still ask to run its tool.

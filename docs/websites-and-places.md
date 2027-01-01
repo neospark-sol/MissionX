@@ -1,6 +1,10 @@
 # Websites and places
 
+The pictures show sample content.
+
 ## Open a website
+
+![The panel that shows the address before Safari opens it](images/website-review.png)
 
 Say or type “Open OzBargain in Chrome and search for Hisense TV”, “Go to github.com”, “Search YouTube for kettle reviews” or “Open Safari and search for tide times”. This works by voice, in **Type to MissionX**, in the App Library search field and in **Find Work**. Name a browser, or leave it out to use your default browser. Any browser that macOS lists for web addresses can be named. MissionX checks the browser’s signature, as it does before opening any app, and hands the address to that browser only.
 
@@ -24,6 +28,8 @@ What leaves the Mac:
 A spoken request that is unfinished, or that has a risky word in it such as pay, bank, password or sign in, stops for review first, like any other spoken request. A bare name that is also an installed app opens the app: “Open Spotify” opens the Spotify app if you have it, and “Open the Spotify website” opens the site. A connected chat cannot open a website unless you switch on advanced features in the menu and unlock them, as [Advanced features from a chat](advanced-features.md) explains. Turn the whole feature off with **Open Websites on Request** in the menu. It is on by default.
 
 ## Go to a place inside an app
+
+![My Places with three saved places](images/my-places.png)
 
 Say or type “Open the Marketing channel in Teams”, “Go to the Finance site in SharePoint” or “Open my OneDrive Documents folder”. This works by voice, in **Type to MissionX** and in **Find Work**. It works for places you have saved in **My Places**, which is in the MissionX menu.
 

@@ -1,5 +1,7 @@
 # Window Sets and Slides
 
+The pictures show sample content.
+
 ![The New set screen before any windows are chosen](images/window-sets-new.png)
 
 ## Window Sets
@@ -7,6 +9,8 @@
 A set is a named group of windows from any apps. One click or key brings the whole group to the front, over everything else. MissionX follows each window itself, so a set still works after a title changes, a tab is switched or a window is moved.
 
 **Make a set.** Choose **Sets**, or **Window Sets → Manage Sets…** in the menu bar. Pick a suggested word that appears across apps, or type a project or app name and choose **Select matches**. On any window, **Everything like this** selects the windows that share its words, the windows of the same app, or both. Check the list, name the set and click **Save Set**. You can save up to 24 sets of 32 windows each, and a window can be in several sets. Open a set to add or remove windows, rename it or delete it. Your windows stay open.
+
+![A set named Trip Planning with four windows from four apps](images/window-set.png)
 
 **Bring it forward.** Click **Bring Forward**, choose the set in the **Window Sets** menu, or press **Control-Option-1** to **Control-Option-9** for the first nine sets in the list. The windows keep their order. Minimised windows in the set open and hidden apps show again. Other windows are not minimised, hidden or moved. A short notice says what came forward.
 
@@ -19,6 +23,8 @@ A set is a named group of windows from any apps. One click or key brings the who
 **What is stored.** The set names, app identifiers, display identifiers, relative positions, salted hashes of window titles, window numbers, process ids and process start times. No titles are stored. Chat tools still call sets workspaces.
 
 ## Slides
+
+![A slide show on the first of four windows, with Keep and Close at the bottom](images/slides.png)
 
 Slides show windows from any apps one at a time over the whole screen, so you can look through them, pick one or tidy up.
 

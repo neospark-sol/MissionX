@@ -22,7 +22,10 @@ for cpu in $archs; do
   swiftc -O -swift-version 5 -target "$cpu-apple-macos14.0" Sources/*.swift -o "$stage/MissionX-$cpu"
 done
 lipo -create "$stage"/MissionX-* -output "$bundle/MacOS/MissionX"
-codesign --force --options runtime --entitlements MissionX.entitlements --sign "${SIGN_IDENTITY:--}" "$stage/MissionX.app"
+# A download needs a signature with Apple's time on it. scripts/package-release.sh asks for that.
+timestamp=()
+if [[ "${SIGN_TIMESTAMP:-0}" == 1 ]]; then timestamp=(--timestamp); fi
+codesign --force --options runtime $timestamp --entitlements MissionX.entitlements --sign "${SIGN_IDENTITY:--}" "$stage/MissionX.app"
 codesign --verify --strict --verbose=2 "$stage/MissionX.app"
 rm -rf "$app"
 mv "$stage/MissionX.app" "$app"

@@ -560,7 +560,7 @@ test("Advanced tools describe the approval rules and never hint at the unlock va
     assert.equal(tool(name).annotations.destructiveHint,name==="approve_step");
   }
   const {result:start}=await (await rpc("initialize",{protocolVersion:"2025-06-18",capabilities:{},clientInfo:{name:"test",version:"1"}})).json();
-  assert.equal(start.serverInfo.version,"0.21.0");
+  assert.equal(start.serverInfo.version,"0.21.1");
   const advanced=start.instructions.slice(start.instructions.indexOf("The advanced tools"));
   assert.match(advanced,/approve_step only after the user says yes/);
   assert.doesNotMatch(advanced,unlockHint);

@@ -1,6 +1,10 @@
 # App Library and Office
 
+The pictures show sample content.
+
 ## App Library and Help
+
+![App Library with Calculator selected, its actions and a quick guide](images/app-library.png)
 
 Open **App Library** from the menu bar or **Library** from the floating assistant. Search the left column for an installed app or a task. Select an app to see its quick guide, actions and official help link when available. Use the second search field for a question about that app. Try “Search help in Calculator for scientific”, “Open Outlook Calendar” or “Open Teams search” from the floating assistant.
 
@@ -11,6 +15,8 @@ Search looks in the local guide, optional AI tips and the selected Apple app’s
 **Learn with AI** is optional. It asks the AI model in use, except Jev, which cannot write tips. The prompt includes the selected app name and bundle ID. With a model server on this Mac, or Apple’s model, the request stays on the Mac. With Luna it uses a signed-in Codex CLI installed in a standard Homebrew location at low reasoning effort, and runs in a temporary folder with read-only sandboxing, shell tools, plugins, apps and web search disabled. Tips are stored locally for the app version until removed and can be searched by authorised clients. Treat them as suggestions. The built-in guides, Mac Help search and navigation work without a model.
 
 ## Office guides and visual controls
+
+![Office guides with a new Word document being prepared](images/office-guides.png)
 
 Choose **Office Guides** from the menu bar or **Office** in the assistant. The local index has 19 English guides for Microsoft Word, Excel and PowerPoint on Mac. Search across apps, or select an app icon and choose a task. Each guide includes steps and a link to Microsoft Support. If Apple Intelligence is available, **Suggest guide on this Mac** sends only your question and the public guide titles and IDs to the on-device model. A suggestion opens an existing guide for review.
 

@@ -52,6 +52,8 @@ for script in tools/test.sh tools/test-{away,voice-tools,office-guides,office-do
 
 `./tools/test-100.sh` runs 100 synthetic cases. It uses the macOS `say` command and Spotlight, so it can be slow or stall on some Macs, and the Spotlight cases depend on how quickly your Mac searches.
 
+`./tools/test-setup-remote.sh` checks the remote setup script in a temporary home folder. It contacts nothing and never touches your own MissionX folder.
+
 The Worker has its own tests:
 
 ```sh
@@ -59,5 +61,30 @@ cd Remote
 npm ci --ignore-scripts
 npm test
 ```
+
+## Make a signed download
+
+`scripts/package-release.sh` builds the app for Apple silicon and Intel, signs it with a Developer ID, has Apple notarise it and makes a disk image. It needs a paid Apple Developer account. It publishes nothing.
+
+Save your Apple sign-in for the notary service once. The command asks for what it needs and keeps it in your keychain:
+
+```sh
+xcrun notarytool store-credentials missionx-notary
+```
+
+Then run it with your own names:
+
+```sh
+MISSIONX_BUNDLE_ID="com.example.MissionX" \
+SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" \
+NOTARY_PROFILE="missionx-notary" \
+./scripts/package-release.sh
+```
+
+The disk image goes to `dist/`, or to `OUTPUT_DIR` if you set it. Without `NOTARY_PROFILE` the script still makes an image, with `NOT-NOTARISED` in its name, for your own checks only. Keep the same bundle ID for every release, or people lose their settings and permissions when they update. The official download uses `au.com.neospark.MissionX`.
+
+The Mac App Store is not an option: its sandbox blocks the Accessibility control that MissionX needs.
+
+---
 
 With the current Xcode, the build prints deprecation warnings for Apple's on-device model calls. They do not stop the build.

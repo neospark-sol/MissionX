@@ -4,9 +4,45 @@ An optional remote [MCP](https://modelcontextprotocol.io) server lets a chat cli
 
 ## Connect a chat client
 
-Choose a chat client with remote MCP over Streamable HTTP, OAuth and S256 PKCE. Add the server URL `https://<your-host>/mcp`. Select OAuth, start sign-in from the client and check the destination on the MissionX consent screen before allowing it. Only the configured Google account can approve access. No Gmail inbox permission is requested. Open the URL through the client's connection settings. A direct browser visit without a token receives HTTP 401.
+You need the address of your server with `/mcp` at the end, such as `https://mac.example.com/mcp`. Opening it in a browser shows an error. That is expected: only a chat app can use it.
 
-### Talking to your Mac
+The screen names below were checked on 1 January 2027.
+
+### Claude
+
+1. On a computer, open [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+2. Choose **+ Add**, then **Add custom connector**.
+3. Paste your address, ending in `/mcp`, and choose **Continue**. Name it `MissionX`.
+4. For **Sign-in method**, choose **OAuth**. Leave the rest as Claude suggests. If Claude cannot sign in later, remove the connector and add it again with **Automatic registration (DCR)**.
+5. Choose **Add**, then **Connect** if Claude asks.
+6. Your own server’s page opens: **Connect this app for 24 hours?** Check that access will go to a Claude address. Sign in with Google and choose **Allow for 24 hours**.
+7. In a chat, choose **+**, then **Connectors**, and switch MissionX on. Ask “Check MissionX status.”
+
+Claude’s free plan allows one custom connector. In a Team or Enterprise account, an owner adds it in **Organization settings**, then you choose **Connect**. Your colleagues may see MissionX in the list, but your server lets in only the one Google account you named. Claude uses the same connectors in its phone apps.
+
+### ChatGPT
+
+OpenAI’s help page offers custom servers to **Business, Enterprise and Edu** accounts, on the ChatGPT website. It does not list Plus, Pro or the free plan. In those accounts an owner or admin may have to do this.
+
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins).
+2. Choose the plus button, then **Add custom MCP server**.
+3. Type `MissionX` as the name. Under **Connection**, paste your address ending in `/mcp`. Choose OAuth if it asks how to sign in.
+4. Read the warning, tick **I understand and want to continue**, and choose **Create as a plugin**.
+5. When your server’s page opens, check where access will go, sign in with Google and choose **Allow for 24 hours**.
+6. Start a new chat, type **@**, choose MissionX and ask “Check MissionX status.”
+
+### Another chat app
+
+It must support remote MCP over Streamable HTTP, with OAuth and S256 PKCE. Give it the same address.
+
+### After you connect
+
+- Only the Google account you named can allow a chat app. MissionX never asks for access to your Gmail.
+- Each sign-in lasts 24 hours at most. After that, connect again from the chat app.
+- To disconnect one app, remove MissionX in that app: in Claude, from the connector’s menu, and in ChatGPT, in **Settings**, **Plugins**. To cut off every app at once, choose **Pause Remote Control** in the MissionX menu.
+- If it does not connect, see [Troubleshooting](deploy.md#troubleshooting).
+
+## Talking to your Mac
 
 In a voice conversation, four tools keep the exchange short. Most replies carry a `spoken` sentence written to be read aloud. It restates only what the Mac reported.
 
@@ -60,6 +96,8 @@ The chat provider and Cloudflare process requested tool arguments and results. T
 Each order from a connected chat shows a short notice in the top right corner of the Mac: what was asked and how it ended. It never takes focus and hides after a few seconds. Turn it off with **Show Chat Orders on Screen**.
 
 Four abilities are off until you turn them on in the menu bar:
+
+<img src="images/menu-chat-switches.png" alt="The lines of the MissionX menu that control what a chat may do, with the four chat permissions off" width="344">
 
 - **Allow Window Screenshots to Chats.** When you ask, MissionX sends one picture of one window you name to the chat. The picture travels through Cloudflare to the chat provider with whatever that window shows, so leave this off when sensitive work is on screen. The whole screen is never sent, nothing is sent from a locked Mac, known password managers and system security apps are refused, and a notice appears on the Mac every time, even if order notices are off. Screen tasks and Office scans are unchanged: their screenshots still stay on the Mac.
 - **Allow WARP Control from Chats.** Lets a chat ask Cloudflare WARP to connect or disconnect. Changing WARP changes how this Mac reaches the internet, so the chat's own link can drop for a few seconds. MissionX replies before it makes the change and records the outcome in the activity list.

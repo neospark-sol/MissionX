@@ -16,9 +16,20 @@
 
 The app is useful on its own. The remote part is optional.
 
-## Quick start
+## Download
 
-You need a Mac running macOS 14 or later and Xcode. It was last built and tested with Xcode 27.3 on macOS 27.3. Older versions of Xcode have not been checked.
+You need a Mac running macOS 14 or later.
+
+1. Download the `.dmg` file from the [latest release](https://github.com/neospark-sol/MissionX/releases/latest).
+2. Open it and drag **MissionX** to **Applications**.
+3. Open MissionX from Applications. It lives in the menu bar and has no Dock icon.
+4. Choose **Open Accessibility Settings** and switch MissionX on.
+
+Then press **Control-Option-X** to see your apps and windows, or **Control-Option-Space** to speak. The download is signed and checked by Apple. It has been tested on Apple silicon only. [Getting started](docs/getting-started.md) explains each permission.
+
+## Build it yourself
+
+You need Xcode as well. MissionX was last built and tested with Xcode 27.3 on macOS 27.3. Older versions of Xcode have not been checked.
 
 ```bash
 git clone https://github.com/neospark-sol/MissionX.git
@@ -27,9 +38,7 @@ cd MissionX
 open build/MissionX.app
 ```
 
-Then allow MissionX in **System Settings → Privacy & Security → Accessibility**, and press **Control-Option-X** to see your apps and windows, or **Control-Option-Space** to speak.
-
-The default build is signed ad hoc, so macOS may ask for permissions again after you rebuild. [Getting started](docs/getting-started.md) shows how to sign it with your own identity, and what each permission is for.
+Then allow MissionX in **System Settings → Privacy & Security → Accessibility**. The default build is signed ad hoc, so macOS may ask for permissions again after you rebuild. [Getting started](docs/getting-started.md#build-it-yourself) shows how to sign it with your own identity.
 
 ## How it stays safe
 
@@ -48,6 +57,8 @@ When a chat asks, the reply still travels to the chat provider: names, titles an
 
 ## Features
 
+The pictures in the guides show sample content.
+
 | Guide | What is in it |
 | --- | --- |
 | [Floating assistant](docs/assistant.md) | Speak or type a request |
@@ -63,13 +74,13 @@ When a chat asks, the reply still travels to the chat provider: names, titles an
 | [Advanced features](docs/advanced-features.md) | Websites, places and chains from a chat |
 | [App Control](docs/app-control.md) | Let a chat work in one app you allow |
 | [Away Mode](docs/away-mode.md) | A phone page for when the Mac is locked |
-| [Deploy your own server](docs/deploy.md) | Cloudflare Worker and tunnel |
+| [Deploy your own server](docs/deploy.md) | Step by step: Cloudflare, Google sign-in and a setup script |
 
 Also: [getting started](docs/getting-started.md), [architecture](docs/architecture.md), [build and test](docs/build-and-test.md), [FAQ](docs/faq.md) and the [change log](CHANGELOG.md).
 
 ## Status and roadmap
 
-Version 0.21.0. MissionX is a young project and some parts are marked experimental.
+Version 0.21.1. MissionX is a young project and some parts are marked experimental.
 
 - **Planned, not built:** approving a risky step from your phone. Today those steps wait for a click at the Mac.
 - Voice recognition, command chains and App Control expect English.

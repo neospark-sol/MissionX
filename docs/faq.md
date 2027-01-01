@@ -16,10 +16,13 @@ No. No tool unlocks or wakes it. With Away Mode on, **Keep awake for 1 hour** in
 Not yet. That is planned. Today risky steps wait for a click at the Mac.
 
 **Which chat apps work?**
-One that supports remote MCP over Streamable HTTP with OAuth and S256 PKCE.
+Claude, and ChatGPT on the plans where OpenAI allows custom servers. See [Connect a chat client](remote-access.md#connect-a-chat-client). Any other app must support remote MCP over Streamable HTTP with OAuth and S256 PKCE.
+
+**Is it in the Mac App Store?**
+No. The App Store’s sandbox blocks the Accessibility control that MissionX needs. Download it from the [releases page](https://github.com/neospark-sol/MissionX/releases/latest) instead.
 
 **What does it cost?**
-MissionX is free under the MIT licence. Your domain, your Cloudflare account and any paid model are yours to pay for. Check their current prices before you set them up.
+MissionX is free under the MIT licence. Using it at the Mac costs nothing, unless you choose a paid cloud model. Remote access needs a domain name, which you pay for. The Cloudflare parts fit in its free plan for one person’s use. See [What it costs](deploy.md#what-it-costs).
 
 **macOS keeps asking for permissions after I rebuild.**
 Sign with your own identity and keep the same bundle ID. See [Getting started](getting-started.md#keep-your-permissions-across-rebuilds).

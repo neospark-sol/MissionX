@@ -1,5 +1,9 @@
 # Command chains (experimental)
 
+The pictures show sample content.
+
+![A chain of three steps, listed for review before anything is pressed](images/chain-review.png)
+
 Turn on **Command Chains (Experimental)** in the MissionX menu to try this. It is off by default, and with it off nothing changes.
 
 A screen task asks the model for one control at a time. A command chain works from a list instead. The first time you ask for something in an app, MissionX reads that app’s menu bar once through Accessibility, without opening or pressing anything, and keeps the list of commands on this Mac for that version of the app. If the app is slow to answer and the read runs out of time, the shorter list is used for that one request and the app is read again next time. For an Apple app with a help book it also notes which help topics name each command, so everyday words can find the right menu item. Buttons are read from the window in front each time.
